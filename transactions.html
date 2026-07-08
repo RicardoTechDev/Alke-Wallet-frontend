@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet | Últimos movimientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="menu.html">
+                <span class="brand-mark">AW</span>
+                <span class="fw-bold">Alke Wallet</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="deposit.html">Depósitos y retiros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sendmoney.html">Enviar dinero</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transactions.html">Movimientos</a></li>
+                    <li class="nav-item ms-lg-2"><span class="badge text-bg-light border js-current-balance">$0</span></li>
+                    <li class="nav-item"><button class="btn btn-outline-danger btn-sm js-logout" type="button">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section-shell">
+        <div class="container">
+            <div class="row align-items-center g-4 mb-4">
+                <div class="col-lg-7">
+                    <p class="text-muted-custom mb-1">Historial de transacciones</p>
+                    <h1 class="page-title mb-2">Últimos movimientos</h1>
+                    <p class="text-muted-custom mb-0">Revisa el registro completo de depósitos, retiros y transferencias realizadas en la wallet.</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="summary-card balance-card p-4">
+                        <p class="mb-1 opacity-75">Saldo disponible</p>
+                        <div id="transactionsBalance" class="balance-amount">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="row g-4 mb-4">
+                <div class="col-md-6">
+                    <article class="summary-card card p-4 h-100">
+                        <div class="icon-bubble success mb-3">⬆</div>
+                        <p class="text-muted-custom mb-1">Total recibido</p>
+                        <h2 id="transactionsTotalIn" class="h3 fw-bold mb-0">$0</h2>
+                    </article>
+                </div>
+                <div class="col-md-6">
+                    <article class="summary-card card p-4 h-100">
+                        <div class="icon-bubble danger mb-3">⬇</div>
+                        <p class="text-muted-custom mb-1">Total enviado/retiros</p>
+                        <h2 id="transactionsTotalOut" class="h3 fw-bold mb-0">$0</h2>
+                    </article>
+                </div>
+            </section>
+
+            <section class="wallet-card p-4">
+                <div class="row align-items-end g-3 mb-3">
+                    <div class="col-lg-8">
+                        <h2 class="h4 fw-bold mb-1">Registro completo</h2>
+                        <p class="text-muted-custom mb-0">Los datos se guardan en localStorage para simular persistencia del lado cliente.</p>
+                    </div>
+                    <div class="col-lg-4">
+                        <label for="transactionFilter" class="form-label fw-semibold">Filtrar por tipo</label>
+                        <select id="transactionFilter" class="form-select">
+                            <option value="all">Todos los movimientos</option>
+                            <option value="deposit">Depósitos</option>
+                            <option value="transfer">Transferencias</option>
+                            <option value="withdraw">Retiros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Detalle</th>
+                                <th>Tipo</th>
+                                <th class="text-end">Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="transactionsEmpty" class="empty-state d-none">No hay movimientos para el filtro seleccionado.</div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

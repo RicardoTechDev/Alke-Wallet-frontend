@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alke Wallet | Menú principal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="menu.html">
+                <span class="brand-mark">AW</span>
+                <span class="fw-bold">Alke Wallet</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="deposit.html">Depósitos y retiros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sendmoney.html">Enviar dinero</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transactions.html">Movimientos</a></li>
+                    <li class="nav-item ms-lg-2"><span class="badge text-bg-light border js-current-balance">$0</span></li>
+                    <li class="nav-item"><button class="btn btn-outline-danger btn-sm js-logout" type="button">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section-shell">
+        <div class="container">
+            <div class="row align-items-center g-4 mb-4">
+                <div class="col-lg-7">
+                    <p class="text-muted-custom mb-1">Bienvenido/a, <span class="js-user-name fw-semibold"></span></p>
+                    <h1 class="page-title mb-2">Panel principal</h1>
+                    <p class="text-muted-custom mb-0">Consulta tu saldo, gestiona contactos y revisa tus últimos movimientos desde una sola vista.</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="summary-card balance-card p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <p class="mb-1 opacity-75">Saldo disponible</p>
+                                <div id="mainBalance" class="balance-amount">$0</div>
+                                <small class="opacity-75">Cuenta <span id="accountNumber"></span></small>
+                            </div>
+                            <span class="brand-mark bg-white text-primary">AW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <article class="summary-card card p-4 h-100">
+                        <div class="icon-bubble success mb-3">⬆</div>
+                        <p class="text-muted-custom mb-1">Fondos recibidos</p>
+                        <h2 id="totalDeposits" class="h3 fw-bold mb-0">$0</h2>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="summary-card card p-4 h-100">
+                        <div class="icon-bubble danger mb-3">⬇</div>
+                        <p class="text-muted-custom mb-1">Fondos enviados/retiros</p>
+                        <h2 id="totalExpenses" class="h3 fw-bold mb-0">$0</h2>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="summary-card card p-4 h-100">
+                        <div class="icon-bubble mb-3">👥</div>
+                        <p class="text-muted-custom mb-1">Contactos agendados</p>
+                        <h2 id="contactsCount" class="h3 fw-bold mb-0">0</h2>
+                    </article>
+                </div>
+            </section>
+
+            <section class="row g-4">
+                <div class="col-lg-7">
+                    <div class="wallet-card p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h2 class="h4 fw-bold mb-1">Últimos movimientos</h2>
+                                <p class="text-muted-custom mb-0">Historial reciente de la wallet.</p>
+                            </div>
+                            <a class="btn btn-outline-primary btn-sm" href="transactions.html">Ver todo</a>
+                        </div>
+                        <div id="recentTransactions"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="wallet-card p-4 h-100">
+                        <h2 class="h4 fw-bold mb-3">Acciones rápidas</h2>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <a href="deposit.html" class="summary-card action-card card p-3 text-dark">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="icon-bubble success">＋</span>
+                                        <div>
+                                            <h3 class="h6 fw-bold mb-1">Depositar o retirar</h3>
+                                            <small class="text-muted-custom">Actualiza tu saldo con movimientos simulados.</small>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-12">
+                                <a href="sendmoney.html" class="summary-card action-card card p-3 text-dark">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="icon-bubble">↗</span>
+                                        <div>
+                                            <h3 class="h6 fw-bold mb-1">Enviar dinero</h3>
+                                            <small class="text-muted-custom">Transfiere fondos a tus contactos.</small>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-12">
+                                <a href="transactions.html" class="summary-card action-card card p-3 text-dark">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="icon-bubble warning">☰</span>
+                                        <div>
+                                            <h3 class="h6 fw-bold mb-1">Ver movimientos</h3>
+                                            <small class="text-muted-custom">Consulta depósitos, retiros y transferencias.</small>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-link text-muted mt-3 p-0 js-reset-demo">Restaurar datos demo</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
